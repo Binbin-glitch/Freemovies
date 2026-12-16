@@ -1,0 +1,150 @@
+{
+  "appType": "website",
+  "category": "other",
+  "title": "Freemovies",
+  "description": "Freemovies is a dark, cinematic streaming app where visitors browse a catalog of films by genre, search, and watch them in a polished video player. A pro login lets the owner manage the catalog.",
+  "slug": "a-f-streaming",
+  "lang": [
+    "fr"
+  ],
+  "userLang": "fr",
+  "fontFamily": "Outfit",
+  "headingFamily": "Bebas Neue",
+  "fontLink": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap",
+  "pages": [
+    {
+      "name": "Home",
+      "title": "Accueil",
+      "info": "Netflix-style browse screen built with the StreamingRows library component, reading the Video entity. Top: a rotating full-screen hero banner of the videos marked featured, showing the backdrop with a dark gradient, the huge Bebas Neue title, year · duration · category and the short description, with 'Regarder' and 'Plus d'infos' buttons. Below: a 'Reprendre la lecture' row with progress bars (saved per visitor with useAppState), then one swipeable scroll-snap row per category (Action, Comédie, Drame, Horreur, Science-fiction, Animation, Documentaire, Famille) with desktop arrow buttons and poster cards that grow on hover. Clicking a card opens the details modal with the description, 'Dans le même genre' suggestions and the VideoPlayer; a link also leads to the film's own page /film/:slug. Empty categories are hidden.",
+      "route": "/",
+      "lang": "fr",
+      "home": true,
+      "auth": false,
+      "type": "page",
+      "seo": {
+        "title": "Freemovies — Films en streaming",
+        "description": "Parcourez le catalogue Freemovies : action, comédie, drame, animation et plus encore, à regarder directement dans votre navigateur."
+      }
+    },
+    {
+      "name": "Movies",
+      "title": "Films",
+      "info": "Full catalog page of all videos from the Video entity. Top: a slim header 'Tous les films' with the total count and a large search field (searches title and description). Below: a row of genre chips (Tous, Action, Comédie, Drame, Horreur, Science-fiction, Animation, Documentaire, Famille) and a sort selector (Les plus récents, Année, A → Z). Main area: a responsive grid of tall 2:3 poster cards (PosterCard component, tall poster design with glow) showing the thumbnail, title, a genre badge and year · duration. Each card links to /film/:slug. When nothing matches, a friendly EmptyState 'Aucun film trouvé' with a button to reset the filters. Filters and search are kept in the URL so they can be shared.",
+      "route": "/films",
+      "lang": "fr",
+      "home": false,
+      "auth": false,
+      "type": "page",
+      "seo": {
+        "title": "Tous les films — Freemovies",
+        "description": "Recherchez et filtrez tous les films Freemovies par genre, année ou titre, puis lancez la lecture en un clic."
+      }
+    },
+    {
+      "name": "Series",
+      "title": "Séries",
+      "info": "Catalog page of all series from the Series entity, with search, genre chips, sort and a poster grid.",
+      "route": "/series",
+      "lang": "fr",
+      "home": false,
+      "auth": false,
+      "type": "page",
+      "seo": {
+        "title": "Toutes les séries — Freemovies",
+        "description": "Parcourez toutes les séries Freemovies : cherchez un titre, filtrez par genre et triez par année ou ordre alphabétique."
+      }
+    },
+    {
+      "name": "Search",
+      "title": "Recherche",
+      "info": "Search results page opened by the header magnifier. Reads the q query parameter and shows matching films and series in two sections with tabs, counts and empty states.",
+      "route": "/recherche",
+      "lang": "fr",
+      "home": false,
+      "auth": false,
+      "type": "page",
+      "seo": {
+        "title": "Recherche — Freemovies",
+        "description": "Recherchez des films et des séries sur Freemovies.",
+        "noindex": true
+      }
+    },
+    {
+      "name": "SeriesDetail",
+      "title": "Série",
+      "info": "Detail page for one series with an embedded iframe player, a season dropdown and episode buttons.",
+      "route": "/serie/:id",
+      "lang": "fr",
+      "home": false,
+      "auth": false,
+      "type": "page",
+      "seo": {
+        "title": "Regarder la série — Freemovies",
+        "description": "Regardez la série en streaming : choisissez votre saison et votre épisode et lancez la lecture directement sur Freemovies."
+      }
+    },
+    {
+      "name": "MovieDetail",
+      "title": "Film",
+      "info": "Detail page for one video, loaded by its slug. Top: a full-bleed backdrop with a heavy dark gradient, the poster on the side, the huge title, year · duration · genre badge, the description and a big 'Regarder' button that scrolls to the player. Next: the VideoPlayer library component playing videoUrl (mp4/webm/m3u8 file with custom controls, or a lite YouTube/Vimeo embed), using the backdrop as poster; watch progress is saved with useAppState so the home page's 'Reprendre la lecture' row works. Below: a 'Dans le même genre' horizontal row of up to 10 other videos of the same category, linking to their pages. A back link 'Retour au catalogue' at the top. If the slug is unknown, show a clean 'Film introuvable' state with a link to /films.",
+      "route": "/film/:slug",
+      "lang": "fr",
+      "home": false,
+      "auth": false,
+      "type": "page",
+      "seo": {
+        "title": "Regarder le film — Freemovies",
+        "description": "Regardez ce film sur Freemovies : résumé, durée, genre et lecture directe dans un lecteur vidéo soigné."
+      }
+    },
+    {
+      "name": "AdminLogin",
+      "title": "Connexion pro",
+      "info": "Admin login page: email and password form calling sdk.adminLogin, on the dark cinematic style.",
+      "route": "/admin-login",
+      "lang": "fr",
+      "home": false,
+      "auth": false,
+      "type": "adminLogin",
+      "seo": {
+        "title": "Connexion pro — Freemovies",
+        "description": "Espace professionnel Freemovies.",
+        "noindex": true
+      }
+    }
+  ],
+  "design": {
+    "direction": "Midnight Cinema",
+    "concept": "A pitch-dark screening room in your pocket: near-black surfaces, posters that glow, and big condensed titles like on a theatre marquee. The visitor should feel the lights dim the moment the app opens – everything steps back so the films shine. Memorable for its marquee-style titles and the warm projector glow behind the hero.",
+    "layout": "App-like frame: a transparent top bar floating over the full-bleed hero that turns into solid blurred black on scroll; on phones a fixed bottom tab bar (Accueil, Films, Recherche) like a native streaming app, safe-area aware. Content runs edge to edge in horizontal rows with generous side padding.",
+    "nav": "Desktop: logo 'Freemovies' in Bebas Neue on the start side, text links Accueil · Films with a thin accent underline for the active page, a search icon that expands into a field. Mobile: bottom tab bar with icons + small labels, the active tab in the accent colour with a soft glow dot above it.",
+    "hero": "Full-screen rotating banner of featured films: backdrop photo with a bottom-to-top black gradient and a soft warm projector glow in the corner, small uppercase eyebrow 'À l'affiche', huge Bebas Neue title, meta line year · duration · genre, two-line description, and two buttons – a solid 'Regarder' with a play icon and a translucent 'Plus d'infos'. Small progress dashes show which slide is active.",
+    "sections": "Hero → 'Reprendre la lecture' row → one row per genre, all on the same near-black background separated only by spacing and row titles; the catalog page is a dense poster grid.",
+    "typography": "Oversized Bebas Neue for titles and row headings with slight letter spacing, like a cinema marquee; Outfit for body text, meta lines and buttons; small uppercase eyebrows in the accent colour.",
+    "shapes": "Posters with 8px corners and no borders, a soft shadow and a subtle glow on hover; pill-shaped buttons; translucent frosted panels for modals and the scrolled top bar.",
+    "imagery": "Posters and backdrops carry the whole look: full-bleed backdrops under dark gradients, tall 2:3 posters in rows. No decorative stock photos inside the app screens.",
+    "motion": "Gentle: posters scale up 1.06 on hover with a glow, hero slides cross-fade slowly, rows scroll with snap, fade-up for row titles.",
+    "signature": "A marquee 'NOW PLAYING' strip – the active hero title repeated as a slowly drifting outline-text band at the bottom of the hero, like the lit letters of an old cinema front."
+  },
+  "libraryComponents": [
+    "StreamingRows",
+    "VideoPlayer",
+    "PosterCard",
+    "EmptyState",
+    "SectionHeading",
+    "EmbedPlayer"
+  ],
+  "auth": {
+    "enabled": false,
+    "type": "public",
+    "hasUserRoles": false,
+    "hasAdmin": true
+  },
+  "payments": {
+    "enabled": false
+  },
+  "laterPages": [
+    "Ma liste",
+    "Recherche avancée"
+  ]
+}

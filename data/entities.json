@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Video",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "Film title"
+      },
+      "slug": {
+        "type": "string",
+        "maxLength": 120,
+        "description": "Unique lowercase URL slug built from the title, used in /film/:slug"
+      },
+      "thumbnail": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Poster image URL (2:3)"
+      },
+      "backdrop": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Wide backdrop image URL for the hero and detail page"
+      },
+      "videoUrlVF": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Streaming URL of the French dubbed version (VF)"
+      },
+      "videoUrlVO": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Streaming URL of the original version (VO)"
+      },
+      "downloadUrlVF": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Download URL of the French dubbed version (VF)"
+      },
+      "downloadUrlVO": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Download URL of the original version (VO)"
+      },
+      "category": {
+        "type": "enum",
+        "values": [
+          "action",
+          "comedy",
+          "drama",
+          "horror",
+          "scifi",
+          "animation",
+          "documentary",
+          "family"
+        ],
+        "labels": {
+          "action": "Action",
+          "comedy": "Comédie",
+          "drama": "Drame",
+          "horror": "Horreur",
+          "scifi": "Science-fiction",
+          "animation": "Animation",
+          "documentary": "Documentaire",
+          "family": "Famille"
+        },
+        "description": "Film genre, used for the browse rows and filters"
+      },
+      "description": {
+        "type": "text",
+        "description": "Short synopsis of the film"
+      },
+      "year": {
+        "type": "number",
+        "description": "Release year"
+      },
+      "duration": {
+        "type": "number",
+        "description": "Running time in minutes"
+      },
+      "featured": {
+        "type": "boolean",
+        "default": false,
+        "description": "Shown in the rotating home hero banner"
+      }
+    },
+    "required": [
+      "title",
+      "slug",
+      "category"
+    ],
+    "publicRead": true,
+    "publicCreate": false
+  },
+  {
+    "name": "Series",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "Series title"
+      },
+      "thumbnail": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Poster image URL (2:3)"
+      },
+      "videoUrl": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Link to watch the series"
+      },
+      "category": {
+        "type": "enum",
+        "values": [
+          "action",
+          "comedy",
+          "drama",
+          "horror",
+          "scifi",
+          "animation",
+          "documentary",
+          "family"
+        ],
+        "labels": {
+          "action": "Action",
+          "comedy": "Comédie",
+          "drama": "Drame",
+          "horror": "Horreur",
+          "scifi": "Science-fiction",
+          "animation": "Animation",
+          "documentary": "Documentaire",
+          "family": "Famille"
+        },
+        "description": "Series genre"
+      },
+      "description": {
+        "type": "text",
+        "description": "Short synopsis"
+      },
+      "year": {
+        "type": "number",
+        "description": "Release year"
+      },
+      "seasons": {
+        "type": "number",
+        "description": "Number of seasons"
+      }
+    },
+    "required": [
+      "title",
+      "category"
+    ],
+    "publicRead": true,
+    "publicCreate": false
+  },
+  {
+    "name": "ContactMessage",
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "Sender's name"
+      },
+      "email": {
+        "type": "string",
+        "maxLength": 250,
+        "description": "Sender's email"
+      },
+      "phone": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Sender's phone (optional)"
+      },
+      "message": {
+        "type": "text",
+        "description": "Message content"
+      }
+    },
+    "required": [
+      "name",
+      "email",
+      "message"
+    ],
+    "publicRead": false,
+    "publicCreate": true
+  }
+]
