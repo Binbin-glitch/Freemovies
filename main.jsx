@@ -110,26 +110,23 @@ function Root() {
 
   const pageEl = <PageComponent sdk={sdk} user={user} setUser={setUser} navigate={navigate} naviguerVers={navigate} params={params} />;
 
-  return (
+    return (
     <AppShell
       sdk={sdk}
       user={user}
-      utilisateur={user}
       isLoggedIn={!!user}
-      estConnecté={!!user}
       setUser={setUser}
       currentPage={pageName}
-      'Page actuelle'={pageName}
+      actualPage={pageName}
       navigate={navigate}
-      naviguerVers={navigate}
       activeLang={lang}
       setActiveLang={setLang}
       schema={{ titre: 'FreeMovies', logo: {} }}
-      schéma={{ titre: 'FreeMovies', logo: {} }}
-      children={pageEl}
-      enfants={pageEl}
-    />
+    >
+      {pageEl}
+    </AppShell>
   );
+
 }
 
 ReactDOM.createRoot(document.getElementById('racine')).render(<Root />);
