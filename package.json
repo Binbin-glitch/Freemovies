@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "node -e \"const fs=require('fs'),path=require('path');const walk=d=>fs.readdirSync(d,{withFileTypes:true}).forEach(e=>{const p=path.join(d,e.name);if(e.isDirectory()&&e.name!=='node_modules'&&e.name!=='.git')walk(p);else if(/\\.(jsx|js)$/.test(e.name)){try{const j=JSON.parse(fs.readFileSync(p,'utf8'));if(j&&typeof j.code==='string')fs.writeFileSync(p,j.code);}catch{}}});walk('.');\" && vite build"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
