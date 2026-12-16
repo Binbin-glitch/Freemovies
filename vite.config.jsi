@@ -1,6 +1,23 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+function unwrapYeshBeJson() {
+  return {
+    name: 'unwrap-yeshbe-json',
+    enforce: 'pre',
+    transform(src, id) {
+      if ((id.endsWith('.jsx') || id.endsWith('.js')) && src.trim().startsWith('{')) {
+        try {
+          const parsed = JSON.parse(src);
+          if (parsed && typeof parsed.code === 'string') {
+            return { code: parsed.code, map: null };
+          }
+        } catch {}
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [unwrapYeshBeJson(), react()],
 });
