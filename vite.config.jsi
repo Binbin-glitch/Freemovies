@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -5,12 +6,16 @@ function unwrapYeshBeJson() {
   return {
     name: 'unwrap-yeshbe-json',
     enforce: 'pre',
-    transform(src, id) {
-      if ((id.endsWith('.jsx') || id.endsWith('.js')) && src.trim().startsWith('{')) {
+    load(id) {
+      const cleanId = id.split('?')[0];
+      if ((cleanId.endsWith('.jsx') || cleanId.endsWith('.js')) && !cleanId.includes('node_modules')) {
         try {
-          const parsed = JSON.parse(src);
-          if (parsed && typeof parsed.code === 'string') {
-            return { code: parsed.code, map: null };
+          const raw = fs.readFileSync(cleanId, 'utf8');
+          if (raw.trim().startsWith('{')) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.code === 'string') {
+              return parsed.code;
+            }
           }
         } catch {}
       }
