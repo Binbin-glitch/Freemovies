@@ -67,12 +67,28 @@ const sdk = {
   },
 };
 
+const SCHEMA = {
+  title: 'FreeMovies',
+  logo: {},
+  pages: [
+    { name: 'Home', title: 'Accueil', route: '/', auth: false },
+    { name: 'Movies', title: 'Films', route: '/films', auth: false },
+    { name: 'Series', title: 'Séries', route: '/series', auth: false },
+    { name: 'Search', title: 'Recherche', route: '/recherche', auth: false },
+    { name: 'AdminLogin', title: 'Admin', route: '/admin', auth: true },
+  ],
+};
+
 const ROUTE_MAP = {
+  Home: '/',
   Accueil: '/',
+  Movies: '/films',
   Films: '/films',
-  Séries: '/series',
   Series: '/series',
+  Séries: '/series',
+  Search: '/recherche',
   Recherche: '/recherche',
+  AdminLogin: '/admin',
   Admin: '/admin',
 };
 
@@ -98,19 +114,17 @@ function Root() {
   };
 
   let PageComponent = Home;
-  let pageName = 'Accueil';
+  let pageName = 'Home';
   const params = {};
 
-  if (path.startsWith('/films')) { PageComponent = Movies; pageName = 'Films'; }
-  else if (path.startsWith('/series')) { PageComponent = Series; pageName = 'Séries'; }
-  else if (path.startsWith('/recherche')) { PageComponent = Search; pageName = 'Recherche'; }
+  if (path.startsWith('/films')) { PageComponent = Movies; pageName = 'Movies'; }
+  else if (path.startsWith('/series')) { PageComponent = Series; pageName = 'Series'; }
+  else if (path.startsWith('/recherche')) { PageComponent = Search; pageName = 'Search'; }
   else if (path.startsWith('/film/')) { PageComponent = MovieDetail; pageName = 'MovieDetail'; params.slug = path.replace('/film/', ''); }
   else if (path.startsWith('/serie/')) { PageComponent = SeriesDetail; pageName = 'SeriesDetail'; params.id = path.replace('/serie/', ''); }
-  else if (path.startsWith('/admin')) { PageComponent = AdminLogin; pageName = 'Admin'; }
+  else if (path.startsWith('/admin')) { PageComponent = AdminLogin; pageName = 'AdminLogin'; }
 
-  const pageEl = <PageComponent sdk={sdk} user={user} setUser={setUser} navigate={navigate} naviguerVers={navigate} params={params} />;
-
-    return (
+  return (
     <AppShell
       sdk={sdk}
       user={user}
@@ -121,12 +135,12 @@ function Root() {
       navigate={navigate}
       activeLang={lang}
       setActiveLang={setLang}
-      schema={{ titre: 'FreeMovies', logo: {} }}
+      dir="ltr"
+      schema={SCHEMA}
     >
-      {pageEl}
+      <PageComponent sdk={sdk} user={user} setUser={setUser} navigate={navigate} params={params} />
     </AppShell>
   );
-
 }
 
 ReactDOM.createRoot(document.getElementById('racine')).render(<Root />);
