@@ -1,13 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
-import AppShell from './layout.jsx';
-import Home from './pages/Home.jsx';
-import Movies from './pages/Movies.jsx';
-import Series from './pages/Series.jsx';
-import Search from './pages/Search.jsx';
-import MovieDetail from './pages/MovieDetail.jsx';
-import SeriesDetail from './pages/SeriesDetail.jsx';
-import AdminLogin from './pages/AdminLogin.jsx';
+import * as LayoutMod from './layout.jsx';
+import * as HomeMod from './pages/Home.jsx';
+import * as MoviesMod from './pages/Movies.jsx';
+import * as SeriesMod from './pages/Series.jsx';
+import * as SearchMod from './pages/Search.jsx';
+import * as MovieDetailMod from './pages/MovieDetail.jsx';
+import * as SeriesDetailMod from './pages/SeriesDetail.jsx';
+import * as AdminLoginMod from './pages/AdminLogin.jsx';
+
+const pick = (mod, name) =>
+  mod.default || mod[name] || Object.values(mod).find((v) => typeof v === 'function') || (({ children }) => children || null);
+
+const AppShell = pick(LayoutMod, 'AppShell');
+const Home = pick(HomeMod, 'Home');
+const Movies = pick(MoviesMod, 'Movies');
+const Series = pick(SeriesMod, 'Series');
+const Search = pick(SearchMod, 'Search');
+const MovieDetail = pick(MovieDetailMod, 'MovieDetail');
+const SeriesDetail = pick(SeriesDetailMod, 'SeriesDetail');
+const AdminLogin = pick(AdminLoginMod, 'AdminLogin');
 
 const createLocalSdk = () => {
   const getList = (entity) => {
