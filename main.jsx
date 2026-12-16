@@ -119,7 +119,6 @@ function Root() {
       estConnecté={!!user}
       setUser={setUser}
       currentPage={pageName}
-      actualPage={pageName}
       'Page actuelle'={pageName}
       navigate={navigate}
       naviguerVers={navigate}
