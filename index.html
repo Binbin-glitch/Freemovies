@@ -7,10 +7,33 @@
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link rel="stylesheet" href="/theme.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { DEFAULT: 'var(--primary, #A78BFA)', foreground: 'var(--primary-text, #12081F)' },
+              secondary: { DEFAULT: 'var(--secondary, #171221)', foreground: 'var(--secondary-text, #A78BFA)' },
+              accent: { DEFAULT: 'var(--accent, #F472B6)', foreground: 'var(--accent-text, #FFFFFF)' },
+              background: 'var(--bg, #0B0910)',
+              foreground: 'var(--text, #F8FAFC)',
+              card: { DEFAULT: 'var(--card, #14101D)', foreground: 'var(--text, #F8FAFC)' },
+              muted: { DEFAULT: 'var(--muted, #1E192B)', foreground: 'var(--muted-text, #94A3B8)' },
+              border: 'var(--border, #2A233A)',
+            },
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              display: ['Bebas Neue', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
+  <body class="bg-[#0B0910] text-white min-h-screen">
     <div id="racine"></div>
     <script type="module" src="/main.jsx"></script>
   </body>
 </html>
+
