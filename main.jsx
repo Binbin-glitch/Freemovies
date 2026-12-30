@@ -21,6 +21,52 @@ const MovieDetail = pick(MovieDetailMod, 'MovieDetail');
 const SeriesDetail = pick(SeriesDetailMod, 'SeriesDetail');
 const AdminLogin = pick(AdminLoginMod, 'AdminLogin');
 
+const DEMO_VIDEOS = [
+  {
+    id: 'demo-1',
+    slug: 'interstellar-horizon',
+    title: 'Interstellar Horizon',
+    category: 'scifi',
+    year: 2024,
+    duration: '2h 28m',
+    featured: true,
+    description: 'Une expédition spatiale aux confins de la galaxie pour sauver l’humanité.',
+    poster: 'https://unsplash.com',
+    backdrop: 'https://unsplash.com',
+    videoUrl: 'https://googleapis.com',
+  },
+  {
+    id: 'demo-2',
+    slug: 'ombre-urbaine',
+    title: 'Ombre Urbaine',
+    category: 'action',
+    year: 2025,
+    duration: '1h 54m',
+    featured: true,
+    description: 'Un ancien agent doit traverser la ville en une nuit pour protéger un témoin clé.',
+    poster: 'https://unsplash.com',
+    backdrop: 'https://unsplash.com',
+    videoUrl: 'https://googleapis.com',
+  },
+  {
+    id: 'demo-3',
+    slug: 'les-mysteres-de-la-foret',
+    title: 'Les Mystères de la Forêt',
+    category: 'drama',
+    year: 2023,
+    duration: '2h 05m',
+    featured: false,
+    description: 'Au cœur des montagnes, un secret vieux d’un siècle refait surface.',
+    poster: 'https://unsplash.com',
+    backdrop: 'https://unsplash.com',
+    videoUrl: 'https://googleapis.com',
+  },
+];
+
+if (!localStorage.getItem('fm_Video')) {
+  localStorage.setItem('fm_Video', JSON.stringify(DEMO_VIDEOS));
+}
+
 const getList = (entity) => {
   try { return JSON.parse(localStorage.getItem(`fm_${entity}`) || '[]'); }
   catch { return []; }
@@ -29,9 +75,10 @@ const saveList = (entity, list) => localStorage.setItem(`fm_${entity}`, JSON.str
 
 const makeEntity = (entity) => ({
   list: async () => getList(entity),
+  getAll: async () => getList(entity),
   filter: async (query = {}) =>
     getList(entity).filter((item) => Object.entries(query).every(([k, v]) => item[k] === v)),
-  get: async (id) => getList(entity).find((i) => i.id === id) || null,
+  get: async (id) => getList(entity).find((i) => i.id === id || i.slug === id) || null,
   create: async (data) => {
     const list = getList(entity);
     const item = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), ...data };
@@ -66,6 +113,8 @@ const sdk = {
     logout: async () => localStorage.removeItem('fm_user'),
   },
 };
+
+window.sdk = sdk;
 
 const SCHEMA = {
   title: 'FreeMovies',
